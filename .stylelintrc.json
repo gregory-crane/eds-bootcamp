@@ -1,3 +1,14 @@
 {
-  "extends": ["stylelint-config-standard"]
+  "extends": ["stylelint-config-standard"],
+  "rules": {
+    "selector-class-pattern": null
+  },
+  "overrides": [
+    {
+      "files": ["blocks/product-details/*.css", "blocks/product-list-page/*.css"],
+      "rules": {
+        "media-feature-range-notation": "prefix"
+      }
+    }
+  ]
 }

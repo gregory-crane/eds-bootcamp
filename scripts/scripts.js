@@ -12,6 +12,12 @@ import {
   loadSections,
   loadCSS,
 } from './aem.js';
+import {
+  initializeCommerce,
+  loadCommerceEager,
+  loadCommerceLazy,
+  loadErrorPage,
+} from './commerce.js';
 
 /**
  * Builds hero block and prepends to main in a new section.
@@ -76,7 +82,15 @@ async function loadEager(doc) {
   decorateTemplateAndTheme();
   const main = doc.querySelector('main');
   if (main) {
-    decorateMain(main);
+    try {
+      await initializeCommerce();
+      decorateMain(main);
+      await loadCommerceEager();
+    } catch (e) {
+      // eslint-disable-next-line no-console
+      console.error('Error initializing commerce configuration:', e);
+      loadErrorPage(418);
+    }
     document.body.classList.add('appear');
     await loadSection(main.querySelector('.section'), waitForFirstImage);
   }
@@ -105,6 +119,8 @@ async function loadLazy(doc) {
 
   loadHeader(doc.querySelector('header'));
   loadFooter(doc.querySelector('footer'));
+
+  loadCommerceLazy();
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();

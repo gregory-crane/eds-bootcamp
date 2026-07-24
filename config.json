@@ -1,0 +1,23 @@
+{
+  "public": {
+    "default": {
+      "commerce-endpoint": "https://na1-sandbox.api.commerce.adobe.com/8PsVGYDEsFyYGYj9QGjXTB/graphql",
+      "adobe-commerce-optimizer": true,
+      "headers": {
+        "cs": {
+          "ac-view-id": "0ec4258d-0187-4fb4-8192-5ce181906700"
+        }
+      },
+      "analytics": {
+        "environment-id": "8PsVGYDEsFyYGYj9QGjXTB",
+        "environment": "Testing",
+        "store-url": "https://main--eds-bootcamp--gregory-crane.aem.live/",
+        "base-currency-code": "USD",
+        "store-view-currency-code": "USD",
+        "storefront-template": "Other",
+        "view-id": "0ec4258d-0187-4fb4-8192-5ce181906700",
+        "locale": "en-US"
+      }
+    }
+  }
+}
